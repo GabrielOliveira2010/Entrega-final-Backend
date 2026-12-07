@@ -1,13 +1,27 @@
-
+#Codigo Gabriel Antônio de Oliveira
 from flask import Flask, jsonify, make_response 
+from flask_jwt_extended import JWTManager
+
+from biblioteca.database import tabela
 from biblioteca.routes.autores import autores_bp
 from biblioteca.routes.livros import livros_bp
+from biblioteca.routes.autenticacao import autenticacao_bp
 
 app = Flask(__name__)
+
+# Configuração do JWT
+app.config["JWT_SECRET_KEY"] = "minha-chave-secreta"
+
+# Criando as tabelas no banco
+tabela()
+
+# Inicializando o JWT
+jwt = JWTManager(app)
 
 # Registrando as rotas
 app.register_blueprint(autores_bp)
 app.register_blueprint(livros_bp)
+app.register_blueprint(autenticacao_bp)
 
 # Rota inicial
 @app.route("/", methods=["GET"])
